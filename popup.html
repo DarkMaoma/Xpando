@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Xpando - Expansor de Texto</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-logo">
+                <img src="icon128.png" alt="Xpando Logo" class="logo-icon"
+                    style="width: 32px; height: 32px; margin-right: 10px; border-radius: 6px;">
+                <div class="header-text">
+                    <h2>Xpando</h2>
+                    <p>Expansor de Texto</p>
+                </div>
+            </div>
+            <div class="brand">
+                <div>Desarrollado por</div>
+                <a href="#" id="empretics-link" class="empretics-link">empretics.com</a>
+            </div>
+        </div>
+
+        <div id="estado-empretics" class="estado-empretics"></div>
+
+        <div id="main-content">
+            <div class="form">
+                <div class="field">
+                    <label for="shortcut">Código corto</label>
+                    <input type="text" id="shortcut" placeholder=".email, #saludo, ,gracias">
+                    <div class="hint">Debe empezar con un símbolo como . # , @ ! &</div>
+                </div>
+
+                <div class="field">
+                    <label for="expansion">Texto completo</label>
+                    <textarea id="expansion"
+                        placeholder="Escriba aquí el texto que se expandirá automáticamente cuando escriba el código corto"></textarea>
+                </div>
+
+                <div class="buttons">
+                    <button id="save-btn" class="btn-primary">Guardar</button>
+                    <button id="clear-btn" class="btn-secondary">Limpiar</button>
+                </div>
+            </div>
+
+            <div id="recent-section" class="recent-section">
+                <div class="recent-header">
+                    <h3>Códigos recientes</h3>
+                </div>
+                <div id="recent-list" class="recent-list"></div>
+            </div>
+
+            <div class="footer">
+                <button id="manage-btn" class="btn-manage">Administrar códigos</button>
+            </div>
+        </div>
+
+        <div id="login-content" style="display: none; text-align: center; padding: 20px;">
+            <p style="margin-bottom: 20px; color: #666;">Para usar Xpando necesitas una cuenta activa.</p>
+            <button id="login-btn" class="btn-primary" style="width: 100%; margin-bottom: 10px;">Iniciar Sesión</button>
+            <button id="register-btn" class="btn-secondary" style="width: 100%;">Crear Cuenta</button>
+        </div>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

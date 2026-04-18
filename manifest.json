@@ -1,0 +1,45 @@
+{
+  "name": "Xpando",
+  "description": "Expansor de texto inteligente que te permite crear atajos personalizados. Ahorra tiempo y mejora tu productividad.",
+  "version": "3.0",
+  "manifest_version": 3,
+  "author": "Mauricio Marín / Empretics",
+  "homepage_url": "https://empretics.com",
+  "permissions": [
+    "storage",
+    "cookies"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Xpando - Expansor de Texto",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

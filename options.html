@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xpando - Administrador de Códigos</title>
+    <link rel="stylesheet" href="options.css?v=2">
+</head>
+
+<body>
+    <!-- Login Content (shown when not authenticated) -->
+    <div id="login-content" style="display: block;">
+        <div
+            style="max-width: 500px; margin: 100px auto; padding: 40px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); text-align: center;">
+            <img src="icon128.png" alt="Xpando Logo" style="width: 80px; height: 80px; margin-bottom: 20px;">
+            <h2 style="color: #333; margin-bottom: 15px; font-size: 24px;">Xpando - Administrador de Códigos</h2>
+            <p style="color: #666; margin-bottom: 30px; line-height: 1.6;">
+                Para acceder al administrador de códigos, necesitas tener una cuenta activa en empretics.com
+            </p>
+            <div style="display: flex; gap: 15px; justify-content: center; margin-bottom: 20px;">
+                <button id="login-btn-options" style="
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    border: none;
+                    padding: 12px 30px;
+                    border-radius: 8px;
+                    font-size: 16px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: transform 0.2s, box-shadow 0.2s;
+                ">
+                    Iniciar sesión
+                </button>
+                <button id="register-btn-options" style="
+                    background: white;
+                    color: #667eea;
+                    border: 2px solid #667eea;
+                    padding: 12px 30px;
+                    border-radius: 8px;
+                    font-size: 16px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    transition: transform 0.2s, box-shadow 0.2s;
+                ">
+                    Registrarse
+                </button>
+            </div>
+            <p style="color: #999; font-size: 14px; margin-top: 20px;">
+                Desarrollado por <a href="https://empretics.com" target="_blank"
+                    style="color: #667eea; text-decoration: none;">empretics.com</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Content (shown when authenticated) -->
+    <div class="container" id="main-content-options" style="display: none;">
+        <div class="header">
+            <div class="header-content">
+                <div class="header-logo">
+                    <img src="icon128.png" alt="Xpando Logo" class="logo-icon">
+                    <div class="header-text">
+                        <h1>Xpando - Administrador de Códigos</h1>
+                        <p>Expansor de texto universal</p>
+                    </div>
+                </div>
+                <button id="tutorial-btn" class="btn-tutorial">¿Cómo usar?</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="form-section">
+                <h2>Agregar nuevo código</h2>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="shortcut">Código corto</label>
+                        <input type="text" id="shortcut" placeholder=".email, #saludo, ,gracias">
+                        <div class="hint">Debe empezar con un símbolo como . # , @ ! &</div>
+                    </div>
+                    <div class="field">
+                        <label for="expansion">Texto completo</label>
+                        <div class="editor-toolbar">
+                            <button type="button" class="editor-btn" data-command="bold"
+                                title="Negrita"><b>B</b></button>
+                            <button type="button" class="editor-btn" data-command="italic"
+                                title="Cursiva"><i>I</i></button>
+                            <button type="button" class="editor-btn" data-command="underline"
+                                title="Subrayado"><u>U</u></button>
+                            <button type="button" class="editor-btn" data-command="strikeThrough"
+                                title="Tachado"><s>S</s></button>
+                            <div class="separator"></div>
+                            <button type="button" class="editor-btn" data-command="justifyLeft"
+                                title="Alinear a la izquierda">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"
+                                    fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="17" y1="10" x2="3" y2="10"></line>
+                                    <line x1="21" y1="6" x2="3" y2="6"></line>
+                                    <line x1="21" y1="14" x2="3" y2="14"></line>
+                                    <line x1="17" y1="18" x2="3" y2="18"></line>
+                                </svg>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="justifyCenter" title="Centrar">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"
+                                    fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="21" y1="10" x2="3" y2="10"></line>
+                                    <line x1="21" y1="6" x2="3" y2="6"></line>
+                                    <line x1="21" y1="14" x2="3" y2="14"></line>
+                                    <line x1="21" y1="18" x2="3" y2="18"></line>
+                                </svg>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="justifyRight"
+                                title="Alinear a la derecha">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"
+                                    fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="21" y1="10" x2="7" y2="10"></line>
+                                    <line x1="21" y1="6" x2="3" y2="6"></line>
+                                    <line x1="21" y1="14" x2="3" y2="14"></line>
+                                    <line x1="21" y1="18" x2="7" y2="18"></line>
+                                </svg>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="justifyFull" title="Justificar">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"
+                                    fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="21" y1="10" x2="3" y2="10"></line>
+                                    <line x1="21" y1="6" x2="3" y2="6"></line>
+                                    <line x1="21" y1="14" x2="3" y2="14"></line>
+                                    <line x1="21" y1="18" x2="3" y2="18"></line>
+                                </svg>
+                            </button>
+                            <div class="separator"></div>
+                            <button type="button" class="editor-btn" data-command="insertUnorderedList" title="Viñetas">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"
+                                    fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                                </svg>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="insertOrderedList"
+                                title="Numeración">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"
+                                    fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="10" y1="6" x2="21" y2="6"></line>
+                                    <line x1="10" y1="12" x2="21" y2="12"></line>
+                                    <line x1="10" y1="18" x2="21" y2="18"></line>
+                                    <path d="M4 6h1v4"></path>
+                                    <path d="M4 10h2"></path>
+                                    <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"></path>
+                                </svg>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="indent" title="Aumentar sangría">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"
+                                    fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="3 8 7 12 3 16"></polyline>
+                                    <line x1="21" y1="12" x2="7" y2="12"></line>
+                                    <line x1="21" y1="6" x2="7" y2="6"></line>
+                                    <line x1="21" y1="18" x2="7" y2="18"></line>
+                                </svg>
+                            </button>
+                            <button type="button" class="editor-btn" data-command="outdent" title="Disminuir sangría">
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2"
+                                    fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="7 8 3 12 7 16"></polyline>
+                                    <line x1="21" y1="12" x2="3" y2="12"></line>
+                                    <line x1="21" y1="6" x2="3" y2="6"></line>
+                                    <line x1="21" y1="18" x2="3" y2="18"></line>
+                                </svg>
+                            </button>
+                            <div class="separator"></div>
+                            <button type="button" class="editor-btn" data-command="superscript"
+                                title="Superíndice">x²</button>
+                            <button type="button" class="editor-btn" data-command="subscript"
+                                title="Subíndice">x₂</button>
+                            <div class="separator"></div>
+                            <input type="color" class="editor-color-picker" id="foreColor" title="Color de texto">
+                            <select class="editor-select" id="fontSize" title="Tamaño de fuente">
+                                <option value="1">Muy pequeño</option>
+                                <option value="2">Pequeño</option>
+                                <option value="3" selected>Normal</option>
+                                <option value="4">Grande</option>
+                                <option value="5">Muy grande</option>
+                                <option value="6">Enorme</option>
+                            </select>
+                        </div>
+                        <div class="rich-editor-container">
+                            <div id="expansion" class="rich-editor" contenteditable="true"
+                                placeholder="Escriba aquí el texto que se expandirá automáticamente cuando escriba el código corto">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button id="save-btn" class="btn-primary">Guardar código</button>
+                    <button id="clear-btn" class="btn-secondary">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="bulk-actions-section" style="display: none;" id="bulk-actions">
+                <div class="bulk-header">
+                    <h3>Edición masiva</h3>
+                    <div id="selected-count">0 códigos seleccionados</div>
+                </div>
+                <div class="bulk-buttons">
+                    <button id="save-bulk-btn" class="btn-save-bulk" style="display: none;">Guardar cambios</button>
+                    <button id="cancel-bulk-btn" class="btn-cancel-bulk" style="display: none;">Cancelar
+                        edición</button>
+                </div>
+            </div>
+
+            <div class="codes-section">
+                <div class="codes-header">
+                    <h2>Códigos guardados</h2>
+                    <div class="codes-actions">
+                        <button id="select-all-btn" class="btn-select-all">Seleccionar códigos</button>
+                        <button id="edit-selected-btn" class="btn-edit-bulk">Editar seleccionados</button>
+                        <button id="delete-selected-btn" class="btn-delete-bulk">Eliminar seleccionados</button>
+                        <button id="export-btn" class="btn-export">Exportar</button>
+                        <button id="import-btn" class="btn-import">Importar</button>
+                        <input type="file" id="import-file" accept=".txt" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Buscar por código o texto...">
+                    <div class="pagination-controls">
+                        <label for="items-per-page">Mostrar:</label>
+                        <select id="items-per-page">
+                            <option value="10">10</option>
+                            <option value="20" selected>20</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pagination-info">
+                    <div id="codes-count">0 códigos</div>
+                    <div id="pagination-status">Mostrando 0 - 0 de 0</div>
+                </div>
+
+                <div id="codes-list" class="codes-list">
+                    <div class="empty-state">
+                        <div class="icon">📝</div>
+                        <h3>No hay códigos guardados</h3>
+                        <p>Comience agregando su primer código arriba</p>
+                    </div>
+                </div>
+
+                <div id="pagination-nav" class="pagination-navigation" style="display: none;">
+                    <div class="pagination-buttons">
+                        <button id="first-page-btn" class="pagination-btn">««</button>
+                        <button id="prev-page-btn" class="pagination-btn">‹</button>
+                        <div id="page-numbers" class="page-numbers"></div>
+                        <button id="next-page-btn" class="pagination-btn">›</button>
+                        <button id="last-page-btn" class="pagination-btn">»»</button>
+                    </div>
+                    <div class="page-jump">
+                        <span>Página:</span>
+                        <input type="number" id="page-input" class="page-input" min="1" value="1">
+                        <button id="go-page-btn" class="btn-go-page">Ir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-content">
+                <p>Xpando 3.0 es desarrollado por <a href="#" id="empretics-footer-link"
+                        class="empretics-link">empretics.com</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="tutorial-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>¿Cómo usar Xpando?</h3>
+                <button id="close-tutorial" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tutorial-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Crear un código</h4>
+                        <p>Ingresa un código corto que debe empezar con un símbolo como <code>.email</code> o
+                            <code>#saludo</code>. Luego escribe el texto completo que quieres que se expanda.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tutorial-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Usar el código</h4>
+                        <p>En cualquier campo de texto, simplemente escribe tu código y automáticamente se expandirá al
+                            texto completo. Funciona en Gmail, redes sociales, formularios y más.</p>
+                    </div>
+                </div>
+
+                <div class="tutorial-example">
+                    <h4>Ejemplo práctico:</h4>
+                    <p><strong>Código:</strong> <code>.email</code></p>
+                    <p><strong>Expansión:</strong> contacto@miempresa.com</p>
+                    <p><strong>Uso:</strong> Escribe <code>.email</code> en cualquier campo y automáticamente se
+                        convertirá en tu dirección de correo.</p>
+                </div>
+
+                <div class="tutorial-tips">
+                    <h4>💡 Consejos importantes:</h4>
+                    <ul>
+                        <li>Usa símbolos únicos para evitar expansiones accidentales</li>
+                        <li>Puedes importar archivos TXT con miles de códigos médicos, legales o profesionales</li>
+                        <li>Xpando funciona en Chrome, Edge, Brave, Opera, Vivaldi y todos los navegadores Chromium</li>
+                        <li>Los códigos se sincronizan automáticamente entre dispositivos</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="got-it-btn" class="btn-primary">¡Entendido!</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>
